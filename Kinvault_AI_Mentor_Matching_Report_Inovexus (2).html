@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinvault — Mentor Matching Report | Inovexus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#1a1a2e;background:#f0f4f8}
+.container{max-width:1440px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(0,0,0,0.12)}
+header{background:linear-gradient(135deg,#0f1b2d 0%,#0d2b4e 50%,#1a3a6b 100%);color:#fff;padding:3rem 2.5rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(41,182,246,0.1)}
+header::after{content:'';position:absolute;bottom:-80px;left:-40px;width:250px;height:250px;border-radius:50%;background:rgba(21,87,153,0.18)}
+.header-inner{position:relative;z-index:1}
+.header-badge{display:inline-block;background:rgba(41,182,246,0.2);border:1px solid rgba(41,182,246,0.5);color:#7ed6ff;font-size:0.78rem;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:1rem;text-transform:uppercase}
+header h1{font-size:2.8rem;font-weight:300;letter-spacing:-0.5px;margin-bottom:0.3rem}
+header h1 strong{font-weight:700;color:#29b6f6}
+.header-sub{font-size:1.15rem;opacity:0.85;margin-bottom:1.5rem}
+.header-meta{display:flex;gap:2.5rem;font-size:0.88rem;opacity:0.75;border-top:1px solid rgba(255,255,255,0.15);padding-top:1rem;flex-wrap:wrap}
+.sticky-nav{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0f1b2d,#1a3a6b);display:flex;gap:0;border-bottom:2px solid rgba(41,182,246,0.3);flex-wrap:wrap}
+.nav-link{padding:0.8rem 1.5rem;color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,0.1);transition:all 0.2s}
+.nav-link:hover{background:rgba(41,182,246,0.15);color:#29b6f6}
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:linear-gradient(135deg,#0f1b2d,#1a3a6b)}
+.kpi-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.8rem 1rem;text-decoration:none;color:#fff;border-right:1px solid rgba(255,255,255,0.1);transition:all 0.3s;cursor:pointer;background:transparent;border-top:none;border-bottom:none;border-left:none;font-family:inherit}
+.kpi-btn:last-child{border-right:none}
+.kpi-btn:hover{background:rgba(41,182,246,0.15)}
+.kpi-num{font-size:2.6rem;font-weight:700;color:#29b6f6;line-height:1}
+.kpi-label{font-size:0.8rem;opacity:0.8;margin-top:0.3rem;text-transform:uppercase;letter-spacing:1px;text-align:center}
+.kpi-sub{font-size:0.72rem;opacity:0.55;margin-top:2px}
+.startup-section{padding:2.5rem;background:#f8fafc;border-bottom:3px solid #e1e8f0}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.section-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.icon-blue{background:linear-gradient(135deg,#0f1b2d,#1a3a6b)}
+.icon-teal{background:linear-gradient(135deg,#0277bd,#0288d1)}
+.icon-green{background:linear-gradient(135deg,#1e7e44,#145c30)}
+.icon-orange{background:linear-gradient(135deg,#e07b25,#a8591a)}
+.section-title{font-size:1.4rem;font-weight:700;color:#0f1b2d}
+.section-subtitle{font-size:0.85rem;color:#64748b;margin-top:1px}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.profile-card{background:#fff;border-radius:10px;padding:1.2rem;border:1px solid #e1e8f0;border-left:4px solid #1a3a6b}
+.profile-card h4{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#64748b;margin-bottom:0.5rem}
+.profile-card p{font-size:0.9rem;color:#1a1a2e;line-height:1.5}
+.tag-inline{display:inline-block;background:#e3f2fd;color:#0f1b2d;font-size:0.75rem;padding:2px 8px;border-radius:10px;margin:2px 2px 2px 0;font-weight:600}
+.bottleneck-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.bottleneck-list li{display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;color:#1a1a2e}
+.bottleneck-list li::before{content:'→';color:#29b6f6;font-weight:700;flex-shrink:0}
+.confidence-banner{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:#fff;padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.conf-left h3{font-size:1.1rem;font-weight:600;margin-bottom:4px}
+.conf-left p{font-size:0.85rem;opacity:0.75;max-width:600px;line-height:1.5}
+.conf-score-block{text-align:center;flex-shrink:0}
+.conf-score-num{font-size:4rem;font-weight:700;color:#29b6f6;line-height:1}
+.conf-score-label{font-size:0.8rem;opacity:0.7;text-transform:uppercase;letter-spacing:1px}
+.conf-bar-wrap{flex:1;min-width:200px}
+.conf-bar-bg{background:rgba(255,255,255,0.15);border-radius:20px;height:14px;overflow:hidden}
+.conf-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#29b6f6,#0277bd)}
+.conf-bar-labels{display:flex;justify-content:space-between;font-size:0.72rem;opacity:0.55;margin-top:4px}
+.mentors-section{padding:2.5rem}
+.tier-intro{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:#fff;border-radius:12px;padding:1.2rem 1.6rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.tier-badge-big{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:8px;padding:6px 16px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
+.tier-intro-text h3{font-size:1.15rem;font-weight:600}
+.tier-intro-text p{font-size:0.85rem;opacity:0.8;margin-top:2px}
+.mentor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:2.5rem}
+.mentor-card{border-radius:12px;overflow:hidden;border:1px solid #e1e8f0;background:#fff;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.mentor-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.13)}
+.mentor-card.top{border-top:4px solid #29b6f6}
+.mentor-card.qualified{border-top:4px solid #1a3a6b}
+.mentor-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.2rem 1.2rem 0.8rem}
+.mentor-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;flex-shrink:0}
+.rank-top{background:linear-gradient(135deg,#0288d1,#0277bd)}
+.rank-qual{background:linear-gradient(135deg,#1a3a6b,#0f1b2d)}
+.mentor-name-block{flex:1}
+.mentor-name{font-size:1.05rem;font-weight:700;color:#0f1b2d;margin-bottom:3px}
+.mentor-tier-badge{display:inline-block;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:2px 10px;border-radius:10px}
+.badge-top{background:#e1f5fe;color:#0277bd}
+.badge-qual{background:#dce8f0;color:#1a3a6b}
+.mentor-location{font-size:0.8rem;color:#64748b;margin-top:4px}
+.score-block{text-align:center;flex-shrink:0}
+.dmf-score{font-size:2rem;font-weight:700;color:#0288d1;line-height:1}
+.dmf-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;color:#94a3b8}
+.score-bar-wrap{width:60px;margin:4px auto 0}
+.score-bar-bg{background:#e1e8f0;border-radius:4px;height:4px}
+.score-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#0288d1,#29b6f6)}
+.mentor-rationale{background:#f8fafc;border-left:3px solid #29b6f6;margin:0 1.2rem 1rem;padding:0.7rem 1rem;border-radius:0 8px 8px 0;font-size:0.85rem;color:#334155;line-height:1.55}
+.mentor-rationale strong{color:#0f1b2d}
+.tags-area{padding:0 1.2rem 1.2rem;display:flex;flex-direction:column;gap:0.5rem}
+.tag-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.tag-row-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#94a3b8;white-space:nowrap;padding-top:3px;min-width:70px}
+.tag{display:inline-block;font-size:0.72rem;padding:2px 9px;border-radius:10px;font-weight:600}
+.tag-sector{background:#e1f5fe;color:#0277bd}
+.tag-skill{background:#f0f9f0;color:#1e7e44}
+.tag-geo{background:#fff8e1;color:#a8591a}
+.linkedin-link{display:block;padding:0.75rem 1.2rem;background:#f8fafc;color:#0288d1;text-decoration:none;font-size:0.8rem;font-weight:600;border-top:1px solid #e1e8f0;transition:background 0.2s}
+.linkedin-link:hover{background:#e1f5fe}
+.dashboard-section{padding:2.5rem;background:#f8fafc;border-top:3px solid #e1e8f0}
+.charts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:1.5rem}
+.chart-card{background:#fff;border-radius:12px;padding:1.4rem;border:1px solid #e1e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.chart-card.full-width{grid-column:1/-1}
+.chart-title{font-size:0.88rem;font-weight:700;color:#0f1b2d;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:2px solid #e1e8f0}
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{font-size:0.78rem;color:#334155;min-width:150px;flex-shrink:0}
+.bar-track{flex:1;background:#f0f4f8;border-radius:6px;height:22px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:0.7rem;font-weight:700;color:#fff;min-width:28px}
+.ma-section{padding:2.5rem;background:#fff;border-bottom:3px solid #e1e8f0}
+.ma-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;margin-top:1.5rem}
+.ma-card{border:1px solid #e1e8f0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.ma-header{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:#fff;padding:0.8rem 1.2rem;display:flex;align-items:center;gap:10px}
+.ma-icon{font-size:1.1rem}
+.ma-title{font-size:1rem;font-weight:700}
+.ma-body{padding:1rem 1.2rem}
+.ma-row{display:flex;gap:10px;margin-bottom:0.6rem;font-size:0.88rem}
+.ma-label{font-weight:700;color:#64748b;min-width:80px;flex-shrink:0;text-transform:uppercase;font-size:0.72rem;padding-top:2px}
+.ma-val{color:#1a1a2e;line-height:1.5}
+.kpi-highlight{background:#e3f2fd;padding:2px 8px;border-radius:6px;font-weight:600;color:#0277bd}
+footer{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:rgba(255,255,255,0.7);padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.82rem}
+@media(max-width:900px){.mentor-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.kpi-bar{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="container" id="top">
+<header>
+<div class="header-inner">
+<div class="header-badge">⚡ Inovexus · Mentor Matching Engine · AI Report</div>
+<h1>Kinvault — <strong>Mentor Matching Report</strong></h1>
+<div class="header-sub">B2B2C Estate Handover Platform for Banks · Seed · 491 Mentors Evaluated</div>
+<div class="header-meta">
+<span>📅 April 2026</span>
+<span>🏢 Inovexus Accelerator Program</span>
+<span>🔬 Deep Matching · Weighted DMF Scoring Model</span>
+<span>💡 Commitment: €135k–€175k</span>
+<span>🌍 UK · Germany · France</span>
+</div>
+</div>
+</header>
+<nav class="sticky-nav">
+<a class="nav-link" href="#startup-profile">Startup Profile</a>
+<a class="nav-link" href="#mentoring-areas">Mentoring Areas</a>
+<a class="nav-link" href="#top-mentors">Top Mentors</a>
+<a class="nav-link" href="#qualified-mentors">Qualified Mentors</a>
+<a class="nav-link" href="#dashboard">Dashboard</a>
+</nav>
+<div class="kpi-bar">
+<a class="kpi-btn" href="#top-mentors"><div class="kpi-num">2</div><div class="kpi-label">Top Mentors</div><div class="kpi-sub">Score ≥ 8.5 / 10</div></a>
+<a class="kpi-btn" href="#qualified-mentors"><div class="kpi-num">31</div><div class="kpi-label">Qualified Mentors</div><div class="kpi-sub">Score 7.0–8.4 / 10</div></a>
+<a class="kpi-btn" href="#dashboard"><div class="kpi-num">6.7%</div><div class="kpi-label">Match Rate</div><div class="kpi-sub">33 / 491 evaluated</div></a>
+<a class="kpi-btn" href="#dashboard"><div class="kpi-num">85</div><div class="kpi-label">Confidence Score</div><div class="kpi-sub">Global / 100</div></a>
+</div>
+
+<!-- STARTUP PROFILE -->
+<section class="startup-section" id="startup-profile">
+<div class="section-header"><div class="section-icon icon-blue">🏢</div><div><div class="section-title">Startup Profile — Ground Truth</div><div class="section-subtitle">Extracted from Deal Memo, Notetaker Call Transcript, and kinvault.com</div></div></div>
+<div class="profile-grid">
+<div class="profile-card"><h4>Sector & Sub-Sector</h4><p><span class="tag-inline">Fintech</span><span class="tag-inline">Wealthtech</span><span class="tag-inline">Death Tech</span><span class="tag-inline">Estate Planning</span><span class="tag-inline">RegTech</span></p></div>
+<div class="profile-card"><h4>Stage & Valuation</h4><p>Seed Extension · £4.4M pre-money · Raising £750k–£1M · Led by Haatch VC</p></div>
+<div class="profile-card"><h4>Business Model</h4><p><span class="tag-inline">B2B2C</span><span class="tag-inline">SaaS</span><span class="tag-inline">White-Label</span> ~£8/customer/year · 3.64x ROI for banks</p></div>
+<div class="profile-card"><h4>Geographic Focus</h4><p>Home market: <strong>UK (Bristol)</strong> · Next: <strong>Germany</strong> (COO is native speaker) · Then <strong>France</strong></p></div>
+<div class="profile-card"><h4>Problem & Value Prop</h4><p>Banks lose 80% of AUM within 2 years of client death. Kinvault builds trust between banks and heirs over time, achieving 97% retention rate (61/63 deaths).</p></div>
+<div class="profile-card"><h4>Product & Technology</h4><p>Secure digital vault connecting institutions, clients, and beneficiaries. Bank-grade security, Cyber Essentials Plus, ISO in progress, SOC2 by August.</p></div>
+<div class="profile-card"><h4>Target Customer</h4><p>Tier-1 banks (Lloyds trial active, Barclays pending), wealth managers, IFAs (73 onboarded Q4 2025)</p></div>
+<div class="profile-card"><h4>Traction</h4><p>£205k ARR · 15,000 active users · 63 death events handled · Lloyds Bank trial · JPMorgan FinTech Innovation Lab alumni</p></div>
+<div class="profile-card"><h4>Founder & Team</h4><p><strong>Ben Mason (CEO)</strong>: Serial founder, STEP qualified, ex-Zurich/AXA · <strong>Tom King (CTO)</strong>: ex-Oxford, platform architect · <strong>Marcus Perkumas (COO)</strong>: Scale-up specialist, 7yr founder, native German</p></div>
+</div>
+<div style="margin-top:1.5rem">
+<h4 style="font-size:0.85rem;font-weight:700;color:#0f1b2d;margin-bottom:0.8rem">🔍 Key Bottlenecks & Needs (from Founder Call)</h4>
+<ul class="bottleneck-list">
+<li>Enterprise sales expertise: "Anyone with expertise in bank buying cycles" — CEO's #1 ask</li>
+<li>International expansion into Germany and France — Commerzbank already expressed demand</li>
+<li>Connections to large wealth managers in UK, France, and Germany</li>
+<li>Compliance support for GDPR/ICO data sharing across jurisdictions</li>
+<li>Scaling bank deployments from trial to full rollout (Lloyds scale-up projected July)</li>
+</ul>
+</div>
+</section>
+
+<!-- MENTORING AREAS -->
+<section class="ma-section" id="mentoring-areas">
+<div class="section-header"><div class="section-icon icon-teal">🎯</div><div><div class="section-title">Mentoring Areas & KPIs</div><div class="section-subtitle">5 focused areas mapped to startup bottlenecks · Each mentor is tagged to a primary area</div></div></div>
+<div class="ma-grid"><div class="ma-card">
+<div class="ma-header"><div class="ma-icon">🎯</div><div class="ma-title">Enterprise Sales</div></div>
+<div class="ma-body">
+<div class="ma-row"><span class="ma-label">Objective</span><span class="ma-val">Build a structured enterprise sales motion to win and expand Tier-1 bank accounts</span></div>
+<div class="ma-row"><span class="ma-label">KPI</span><span class="ma-val kpi-highlight"># of qualified enterprise meetings held per month with Tier-1 banks</span></div>
+<div class="ma-row"><span class="ma-label">Rationale</span><span class="ma-val">Founders explicitly stated need for "expertise in bank buying cycles." Currently in trial with Lloyds; Barclays trial expected in 3-4 months. Accelerating bank acquisition is the #1 growth lever. <em style="color:#64748b;font-size:0.82rem;">(Source: Sourcing call with Jens Quadbeck on March 17th)</em></span></div>
+</div></div>
+<div class="ma-card">
+<div class="ma-header"><div class="ma-icon">🎯</div><div class="ma-title">International Scaling</div></div>
+<div class="ma-body">
+<div class="ma-row"><span class="ma-label">Objective</span><span class="ma-val">Prove scalable international traction beyond the UK home market</span></div>
+<div class="ma-row"><span class="ma-label">KPI</span><span class="ma-val kpi-highlight">% of pipeline generated outside UK (target: Germany or France first market entry)</span></div>
+<div class="ma-row"><span class="ma-label">Rationale</span><span class="ma-val">CEO stated: "Germany and France really want this." COO Marcus is a native German speaker. Commerzbank has expressed demand. Founders want to "press the Germany button" within 6 months. <em style="color:#64748b;font-size:0.82rem;">(Source: Sourcing call with Jens Quadbeck on March 17th)</em></span></div>
+</div></div>
+<div class="ma-card">
+<div class="ma-header"><div class="ma-icon">🎯</div><div class="ma-title">Partnerships</div></div>
+<div class="ma-body">
+<div class="ma-row"><span class="ma-label">Objective</span><span class="ma-val">Create revenue-generating strategic partnerships that become a core pillar of the sales pipeline</span></div>
+<div class="ma-row"><span class="ma-label">KPI</span><span class="ma-val kpi-highlight"># of active bank/wealth manager partnerships with signed trials or contracts</span></div>
+<div class="ma-row"><span class="ma-label">Rationale</span><span class="ma-val">Kinvault's entire model is B2B2C — distribution depends on bank and IFA partnerships. 73 IFAs onboarded in Q4 2025; 4 additional banks in trial scoping. Partnership velocity is critical. <em style="color:#64748b;font-size:0.82rem;">(Source: Sourcing call with Jens Quadbeck on March 17th)</em></span></div>
+</div></div>
+<div class="ma-card">
+<div class="ma-header"><div class="ma-icon">🎯</div><div class="ma-title">Go-to-Market</div></div>
+<div class="ma-body">
+<div class="ma-row"><span class="ma-label">Objective</span><span class="ma-val">Design and implement a high-impact, scalable go-to-market strategy for bank channel distribution</span></div>
+<div class="ma-row"><span class="ma-label">KPI</span><span class="ma-val kpi-highlight">% progression in MRR (from £200k ARR baseline)</span></div>
+<div class="ma-row"><span class="ma-label">Rationale</span><span class="ma-val">Lloyds trial scale-up (projected July) could unlock 15-25k additional users. GTM strategy must convert trial success into repeatable bank deployment playbook. <em style="color:#64748b;font-size:0.82rem;">(Source: Sourcing call with Jens Quadbeck on March 17th)</em></span></div>
+</div></div>
+<div class="ma-card">
+<div class="ma-header"><div class="ma-icon">🎯</div><div class="ma-title">Governance</div></div>
+<div class="ma-body">
+<div class="ma-row"><span class="ma-label">Objective</span><span class="ma-val">Install fast, effective compliance and decision-making to support regulated market scaling</span></div>
+<div class="ma-row"><span class="ma-label">KPI</span><span class="ma-val kpi-highlight">% progression on Compliance Roadmap (ISO, SOC2, FCA Consumer Duty alignment)</span></div>
+<div class="ma-row"><span class="ma-label">Rationale</span><span class="ma-val">CEO emphasized: "Compliance is drilled into me." ISO completion in 13 days, SOC2 by August. GDPR/ICO data sharing is "really complicated." International scaling requires robust compliance infrastructure. <em style="color:#64748b;font-size:0.82rem;">(Source: Sourcing call with Jens Quadbeck on March 17th)</em></span></div>
+</div></div>
+</div>
+</section>
+
+<!-- CONFIDENCE BANNER -->
+<div class="confidence-banner" id="confidence">
+<div class="conf-left"><h3>Global Confidence Score</h3><p>Score reflects strong fintech/banking sector coverage across the selected mentor pool, solid enterprise sales and GTM functional depth, excellent UK/DACH/France geographic alignment, and a well-diversified mentor base with direct relevance to Kinvault's B2B2C bank distribution model.</p></div>
+<div class="conf-score-block"><div class="conf-score-num">85</div><div class="conf-score-label">out of 100</div></div>
+<div class="conf-bar-wrap"><div class="conf-bar-bg"><div class="conf-bar-fill" style="width:85%"></div></div><div class="conf-bar-labels"><span>0</span><span>50</span><span>100</span></div></div>
+</div>
+
+<!-- TOP MENTORS -->
+<section class="mentors-section" id="top-mentors">
+<div class="section-header"><div class="section-icon icon-teal">⭐</div><div><div class="section-title">Top Mentors</div><div class="section-subtitle">DMF Score ≥ 8.5 — Highest alignment with Kinvault's needs</div></div></div>
+<div class="tier-intro"><div class="tier-badge-big">★ TOP TIER</div><div class="tier-intro-text"><h3>2 Top Mentors Identified</h3><p>These mentors demonstrate exceptional alignment across industry expertise, functional skills, and geographic coverage for Kinvault's specific needs.</p></div></div>
+<div class="mentor-grid"><div class="mentor-card top">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-top">1</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Venancio Vindel</div>
+<span class="mentor-tier-badge badge-top">★ TOP MENTOR</span>
+<div class="mentor-location">📍 madrid, spain</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">9.53</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:95%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Compliance</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Europe</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/venancio-gallego-vindel-bba6261" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card top">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-top">2</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Thierry Truche</div>
+<span class="mentor-tier-badge badge-top">★ TOP MENTOR</span>
+<div class="mentor-location">📍 san diego, united states</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">8.58</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/thierrytruche/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div></div>
+</section>
+
+<!-- QUALIFIED MENTORS -->
+<section class="mentors-section" id="qualified-mentors">
+<div class="section-header"><div class="section-icon icon-green">✅</div><div><div class="section-title">Qualified Mentors</div><div class="section-subtitle">DMF Score 7.0–8.4 — Strong potential contributors</div></div></div>
+<div class="tier-intro"><div class="tier-badge-big">QUALIFIED</div><div class="tier-intro-text"><h3>31 Qualified Mentors Identified</h3><p>These mentors show strong alignment in key dimensions and can meaningfully contribute to Kinvault's growth across enterprise sales, international scaling, and partnerships.</p></div></div>
+<div class="mentor-grid"><div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">1</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Ludvig Hellberg</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 sweden</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">8.43</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:84%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span><span class="tag tag-sector">LegalTech</span><span class="tag tag-sector">SaaS</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Europe</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/ludvighellberg/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">2</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Raphael Faure</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">8.32</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:83%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Partnerships</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/rapha%C3%ABl-faure-165b3b2/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BYJwm4jSsRYy6tYoWtU8sUg%3D%3D" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">3</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Olivier Allaert</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">8.3</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:83%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Sales</span><span class="tag tag-skill">Scaling</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Europe</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/olivier-allaert-7aba575/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">4</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Jean-Philippe Guichar</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.93</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:79%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/jean-philippe-guichar-5429a36/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">5</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Arnaud Perrin</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.88</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; partnership development skills for bank/wealth manager relationships. Strong fit for governance mentoring area.<br><strong>Primary Area:</strong> <em>Governance</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Compliance</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/arnaud-perrin-38a68b/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">6</div>
+<div class="mentor-name-block">
+<div class="mentor-name">William Levy</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 new york, united states</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.81</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for governance mentoring area.<br><strong>Primary Area:</strong> <em>Governance</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Compliance</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/william-levy-71850567/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">7</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Romain Darré</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.7</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:77%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/romaindarre/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">8</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Roel Naessens</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 ghent, belgium</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.68</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:76%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span><span class="tag tag-sector">Insurance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/roelnaessens" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">9</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Frédéric Jeannin</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.66</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:76%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for go-to-market mentoring area.<br><strong>Primary Area:</strong> <em>Go-to-Market</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Compliance</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/frederic-jeannin-a822719/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">10</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Miri Blum</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.65</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:76%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for go-to-market mentoring area.<br><strong>Primary Area:</strong> <em>Go-to-Market</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span><span class="tag tag-sector">SaaS</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/miriblum/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">11</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Gwénaël Moy</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.56</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:75%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for partnerships mentoring area.<br><strong>Primary Area:</strong> <em>Partnerships</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span><span class="tag tag-sector">Insurance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/gwenaelmoy/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">12</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Cédric Cassini</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.55</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:75%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Sales</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span></div>
+</div>
+<a class="linkedin-link" href="https://linkedin.com/in/cedriccassinibelmont" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">13</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Luis Prazeres</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 portugal</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.43</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:74%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span><span class="tag tag-sector">Insurance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/luis-prazeres-phd-mba-meng-a2275217a" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">14</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Edoardo Benedetto</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 rome, italy</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.41</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:74%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; UK market expertise matching Kinvault's home market. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span><span class="tag tag-sector">Insurance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/edoardobenedetto" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">15</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Anna Naydenova</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.35</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:73%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Europe</span><span class="tag tag-geo">France</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/annanaydenova" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">16</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Markus Hamprecht</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 hamburg, germany</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.28</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; enterprise sales experience relevant to Kinvault's bank acquisition motion; go-to-market strategy expertise. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/markushamprecht/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">17</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Joe Petillon</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 Milan, Italy</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.22</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings fintech/financial services expertise with Germany geographic coverage, directly relevant to Kinvault's planned DACH expansion. B2B2C business model experience aligns with Kinvault's distribution model. Strong fit for international scaling mentoring area.<br><strong>Primary Area:</strong> <em>International Scaling</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Fundraising</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Germany</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/jpetillon" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">18</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Louis Portal</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 zürich, switzerland</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.18</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:71%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for international scaling mentoring area.<br><strong>Primary Area:</strong> <em>International Scaling</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">International</span><span class="tag tag-skill">Partnerships</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/louis-portal-7bb22040" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">19</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Rajat Mittal</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 Luxembourg</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.18</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:71%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings wealth management/fintech industry background with GTM and partnership development skills. UK geographic coverage aligns with Kinvault's home market needs. Strong fit for go-to-market mentoring area.<br><strong>Primary Area:</strong> <em>Go-to-Market</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">SaaS</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Product</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/rajat-mittal-41687914" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">20</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Mark Dunning</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 barcelona, spain</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.16</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:71%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Scaling</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/markiedunning" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">21</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Alex Pierre</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 London, United Kingdom</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.15</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:71%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings financial services background and UK market expertise matching Kinvault's home market. London-based, well-positioned to support bank relationship building. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Management</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/alexandrepierre/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">22</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Pierre-Alexandre Petit</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 London, United Kingdom</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.12</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:71%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings financial services background with London base directly matching Kinvault's home market. UK/France geographic coverage supports planned European expansion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">SaaS</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">Product</span><span class="tag tag-skill">Strategy</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/pierre-alexandre-petit-8965a820/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">23</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Eleonore Dedeyan</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 Paris, France</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.1</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:71%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings banking and financial services industry expertise with direct relevance to Kinvault's Tier-1 bank acquisition strategy. France-based for European expansion support. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/eleonore-dedeyan-4519393" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">24</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Arvind Behura</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.08</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for governance mentoring area.<br><strong>Primary Area:</strong> <em>Governance</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Compliance</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">Insurance</span><span class="tag tag-sector">LegalTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Compliance</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Partnerships</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Europe</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/arvind-behura/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">25</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Adrien Tonnot</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+
+</div>
+<div class="score-block">
+<div class="dmf-score">7.08</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; UK market expertise matching Kinvault's home market. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Banking</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://linkedin.com/in/adrien-tonnot-4169884" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">26</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Alain Bernard</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.05</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; enterprise sales experience relevant to Kinvault's bank acquisition motion. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Partnerships</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/alain-bernard-802b156/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">27</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Michel van der Spek</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 Zürich, Switzerland</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.05</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings fintech and insurtech vertical expertise relevant to Kinvault's wealthtech positioning. Based in Switzerland with exposure to European financial services ecosystem. Strong fit for partnerships mentoring area.<br><strong>Primary Area:</strong> <em>Partnerships</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">—</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">—</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/michel-van-der-spek-bb76a" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">28</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Eric Ibled</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.03</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for go-to-market mentoring area.<br><strong>Primary Area:</strong> <em>Go-to-Market</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">Insurance</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Sales</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/eric-ibled/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">29</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Rodrigue Menegaux</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 Paris, France</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.02</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings fintech/insurtech expertise with fundraising skills relevant to Kinvault's seed extension. France-based for European market expansion support. Strong fit for go-to-market mentoring area.<br><strong>Primary Area:</strong> <em>Go-to-Market</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Fundraising</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/menegaux" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">30</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Philippe Dokes</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 aix-en-provence, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.0</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; enterprise sales experience relevant to Kinvault's bank acquisition motion; go-to-market strategy expertise. Strong fit for enterprise sales mentoring area.<br><strong>Primary Area:</strong> <em>Enterprise Sales</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Product</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">France</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/philippe-dokes-6787a4/" target="_blank">🔗 View LinkedIn Profile →</a>
+</div>
+<div class="mentor-card qualified">
+<div class="mentor-header-row">
+<div class="mentor-rank rank-qual">31</div>
+<div class="mentor-name-block">
+<div class="mentor-name">Philippe Lerouge</div>
+<span class="mentor-tier-badge badge-qual">QUALIFIED</span>
+<div class="mentor-location">📍 paris, france</div>
+</div>
+<div class="score-block">
+<div class="dmf-score">7.0</div>
+<div class="dmf-label">DMF Score</div>
+<div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%"></div></div></div>
+</div>
+</div>
+<div class="mentor-rationale"><strong>Rationale:</strong> Brings deep fintech/banking industry expertise; insurance sector knowledge; go-to-market strategy expertise. Strong fit for partnerships mentoring area.<br><strong>Primary Area:</strong> <em>Partnerships</em></div>
+<div class="tags-area">
+<div class="tag-row"><span class="tag-row-label">Sector</span><span class="tag tag-sector">Finance</span><span class="tag tag-sector">Fintech</span><span class="tag tag-sector">InsurTech</span></div>
+<div class="tag-row"><span class="tag-row-label">Skills</span><span class="tag tag-skill">Biz Dev</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Management</span><span class="tag tag-skill">Partnerships</span></div>
+<div class="tag-row"><span class="tag-row-label">Geo</span><span class="tag tag-geo">Europe</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Germany</span><span class="tag tag-geo">UK</span></div>
+</div>
+<a class="linkedin-link" href="https://www.linkedin.com/in/philippelerouge" target="_blank">🔗 View LinkedIn Profile →</a>
+</div></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard-section" id="dashboard">
+<div class="section-header"><div class="section-icon icon-orange">📊</div><div><div class="section-title">Visual Dashboard</div><div class="section-subtitle">Analytics across 33 selected mentors · All charts rendered from scored data</div></div></div>
+<div class="charts-grid">
+<div class="chart-card"><div class="chart-title">Score Distribution</div><div class="bar-chart"><div class="bar-row"><span class="bar-label">7.0–7.4</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0288d1">19</div></div></div>
+<div class="bar-row"><span class="bar-label">7.5–7.9</span><div class="bar-track"><div class="bar-fill" style="width:47%;background:#0288d1">9</div></div></div>
+<div class="bar-row"><span class="bar-label">8.0–8.4</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#0288d1">3</div></div></div>
+<div class="bar-row"><span class="bar-label">8.5–8.9</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:#0288d1">1</div></div></div>
+<div class="bar-row"><span class="bar-label">9.0–10.0</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:#0288d1">1</div></div></div>
+</div></div>
+<div class="chart-card"><div class="chart-title">Confidence Level Distribution</div><div class="bar-chart"><div class="bar-row"><span class="bar-label">High (8–10)</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#1a3a6b">29</div></div></div>
+<div class="bar-row"><span class="bar-label">Medium (5–7.9)</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#1a3a6b">3</div></div></div>
+<div class="bar-row"><span class="bar-label">Low (0–4.9)</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:#1a3a6b">1</div></div></div>
+</div></div>
+<div class="chart-card"><div class="chart-title">Geographic Distribution</div><div class="bar-chart"><div class="bar-row"><span class="bar-label">France</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#e07b25">25</div></div></div>
+<div class="bar-row"><span class="bar-label">UK</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:#e07b25">15</div></div></div>
+<div class="bar-row"><span class="bar-label">Germany</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:#e07b25">9</div></div></div>
+<div class="bar-row"><span class="bar-label">Europe</span><div class="bar-track"><div class="bar-fill" style="width:24%;background:#e07b25">6</div></div></div>
+</div></div>
+<div class="chart-card"><div class="chart-title">Sector Expertise Distribution</div><div class="bar-chart"><div class="bar-row"><span class="bar-label">Fintech</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0277bd">30</div></div></div>
+<div class="bar-row"><span class="bar-label">Finance</span><div class="bar-track"><div class="bar-fill" style="width:86%;background:#0277bd">26</div></div></div>
+<div class="bar-row"><span class="bar-label">InsurTech</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:#0277bd">24</div></div></div>
+<div class="bar-row"><span class="bar-label">Banking</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:#0277bd">20</div></div></div>
+<div class="bar-row"><span class="bar-label">Insurance</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:#0277bd">6</div></div></div>
+<div class="bar-row"><span class="bar-label">Compliance</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:#0277bd">5</div></div></div>
+<div class="bar-row"><span class="bar-label">SaaS</span><div class="bar-track"><div class="bar-fill" style="width:13%;background:#0277bd">4</div></div></div>
+<div class="bar-row"><span class="bar-label">LegalTech</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#0277bd">3</div></div></div>
+</div></div>
+<div class="chart-card"><div class="chart-title">Mentoring Skill Distribution (Top 10)</div><div class="bar-chart"><div class="bar-row"><span class="bar-label">Strategy</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#1e7e44">23</div></div></div>
+<div class="bar-row"><span class="bar-label">GTM</span><div class="bar-track"><div class="bar-fill" style="width:91%;background:#1e7e44">21</div></div></div>
+<div class="bar-row"><span class="bar-label">Partnerships</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:#1e7e44">18</div></div></div>
+<div class="bar-row"><span class="bar-label">Fundraising</span><div class="bar-track"><div class="bar-fill" style="width:73%;background:#1e7e44">17</div></div></div>
+<div class="bar-row"><span class="bar-label">Product</span><div class="bar-track"><div class="bar-fill" style="width:69%;background:#1e7e44">16</div></div></div>
+<div class="bar-row"><span class="bar-label">Sales</span><div class="bar-track"><div class="bar-fill" style="width:69%;background:#1e7e44">16</div></div></div>
+<div class="bar-row"><span class="bar-label">Enterprise Sales</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:#1e7e44">12</div></div></div>
+<div class="bar-row"><span class="bar-label">Biz Dev</span><div class="bar-track"><div class="bar-fill" style="width:47%;background:#1e7e44">11</div></div></div>
+<div class="bar-row"><span class="bar-label">Management</span><div class="bar-track"><div class="bar-fill" style="width:34%;background:#1e7e44">8</div></div></div>
+<div class="bar-row"><span class="bar-label">Compliance</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#1e7e44">7</div></div></div>
+</div></div>
+<div class="chart-card"><div class="chart-title">Mentoring Area Assignment</div><div class="bar-chart"><div class="bar-row"><span class="bar-label">Enterprise Sales</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0288d1">20</div></div></div>
+<div class="bar-row"><span class="bar-label">Go-to-Market</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:#0288d1">5</div></div></div>
+<div class="bar-row"><span class="bar-label">Governance</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#0288d1">3</div></div></div>
+<div class="bar-row"><span class="bar-label">Partnerships</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#0288d1">3</div></div></div>
+<div class="bar-row"><span class="bar-label">International Scaling</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#0288d1">2</div></div></div>
+</div></div>
+<div class="chart-card full-width"><div class="chart-title">Global Confidence Benchmark — Kinvault vs. Historical Inovexus Startups (Ranked)</div><div class="bar-chart"><div class="bar-row" style=""><span class="bar-label" style="">Pilea </span><div class="bar-track"><div class="bar-fill" style="width:95%;background:#1a3a6b">9.5</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Flumes </span><div class="bar-track"><div class="bar-fill" style="width:88%;background:#1a3a6b">8.8</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Lemrock </span><div class="bar-track"><div class="bar-fill" style="width:85%;background:#1a3a6b">8.5</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">OnSource </span><div class="bar-track"><div class="bar-fill" style="width:85%;background:#1a3a6b">8.5</div></div></div>
+<div class="bar-row" style="border:2px solid #29b6f6;border-radius:8px;padding:2px;"><span class="bar-label" style="font-weight:700;">Kinvault ⬅ CURRENT</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:#29b6f6">8.5</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Owuba </span><div class="bar-track"><div class="bar-fill" style="width:84%;background:#1a3a6b">8.4</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Lili For Life </span><div class="bar-track"><div class="bar-fill" style="width:82%;background:#1a3a6b">8.2</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Intelligent Core </span><div class="bar-track"><div class="bar-fill" style="width:82%;background:#1a3a6b">8.2</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Nerva </span><div class="bar-track"><div class="bar-fill" style="width:76%;background:#1a3a6b">7.6</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Blumana </span><div class="bar-track"><div class="bar-fill" style="width:70%;background:#1a3a6b">7.0</div></div></div>
+<div class="bar-row" style=""><span class="bar-label" style="">Glober AI </span><div class="bar-track"><div class="bar-fill" style="width:69%;background:#1a3a6b">6.9</div></div></div>
+</div></div>
+</div>
+</section>
+
+<footer>
+<span>Inovexus · AI Mentor Matching Report · Kinvault</span>
+<span>Generated April 2026 · 491 mentors evaluated · Weighted DMF Scoring Model v2</span>
+</footer>
+</div>
+</body>
+</html>
